@@ -1,0 +1,80 @@
+#include <iostream>
+#include <vector>
+#include <string>
+#include <limits>
+
+struct TodoItem {
+    std::string text;
+    bool completed;
+};
+
+void showmenu() {
+    std::cout << "1. Add a new todo item\n";
+    std::cout << "2. Mark a todo item as completed\n";
+    std::cout << "3. View all todo items\n";
+    std::cout << "4. Exit\n";
+    std::cout << "Enter your choice: ";
+    
+}
+
+void addTodoItem(std::vector<TodoItem>& todoList) {
+    std::cout << "Enter the todo item: ";
+    std::string text;
+    std::getline(std::cin, text);
+    TodoItem item;
+    item.text = text;
+    item.completed = false;
+    todoList.push_back(item);
+    std::cout << "Todo item added successfully!\n";
+
+
+}
+
+void markTodoItemCompleted(std::vector<TodoItem>& todoList) {
+    std::cout << "Enter the index of the todo item to mark as completed: ";
+    int index;
+    std::cin >> index;
+    if (index >= 0 && index < todoList.size()) {
+        todoList[index].completed = true;
+        std::cout << "Todo item marked as completed!\n";
+    } else {
+        std::cout << "Invalid index!\n";
+    }
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+}
+
+void viewTodoItems(const std::vector<TodoItem>& todoList) {
+    std::cout << "Todo List:\n";
+    for (size_t i = 0; i < todoList.size(); ++i) {
+        std::cout << i << ". " << todoList[i].text << " [" << (todoList[i].completed ? "Completed" : "Not Completed") << "]\n";
+    }
+}
+
+int main() {
+    std::vector<TodoItem> todoList;
+    int choice;
+    do {
+        showmenu();
+        std::cin >> choice;
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        switch (choice) {
+            case 1:
+                addTodoItem(todoList);
+                break;
+            case 2:
+                markTodoItemCompleted(todoList);
+                break;
+            case 3:
+                viewTodoItems(todoList);
+                break;
+            case 4:
+                std::cout << "Exiting the program. Goodbye!\n";
+                break;
+            default:
+                std::cout << "Invalid choice! Please try again.\n";
+        }
+    } while (choice != 4);
+    
+    return 0;
+}
+
